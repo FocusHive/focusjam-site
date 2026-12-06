@@ -13,7 +13,7 @@ Owner: FocusHive (team `focushive`). Fleet standards: ~/.claude/CLAUDE.md
 - `.gitlab-ci.yml` includes DroidOpsInc/launch-sequence `jobs/preflight.yml`. Stages: lint, then test.
 - lint: HTMLHint (fatal) and Stylelint (non-fatal).
 - test: `e2e` (required); `linkcheck` and `a11y` (pa11y-ci, 6 pages) are `allow_failure`, so read their logs.
-- Jobs run on merge requests, `renovate/*` branches and the default branch.
+- The test jobs run on merge requests, `renovate/*` branches and the default branch. The lint job's rules come from the included `.preflight:lint` template.
 - CI builds and deploys nothing. A push mirror copies main to GitHub Pages. There is no Argo CD application, no namespace and no cluster (orbital.yaml: `lifecycle: static`, `delivery.live: none`).
 
 ## Layout
@@ -32,4 +32,5 @@ Owner: FocusHive (team `focushive`). Fleet standards: ~/.claude/CLAUDE.md
 - ADRs: none in this repo. orbital.yaml binds launch-sequence ADR 0016 (orbital schema).
 - Renovate uses the `FocusApiary/dot-github` preset; Dependency Dashboard is FocusHive/focusjam-site#1.
 - The `protection` block in orbital.yaml is set only by the storage steward (currently empty).
+- New code is TypeScript or JavaScript only; Python is the dev server only (orbital.yaml).
 - Escalation: FocusHive/Overview#1.
