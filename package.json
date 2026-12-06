@@ -2,7 +2,7 @@
   "name": "focusjam-site",
   "private": true,
   "devDependencies": {
-    "@playwright/test": "latest"
+    "@playwright/test": "1.61.1"
   },
   "scripts": {
     "serve": "python3 -m http.server 4173",
