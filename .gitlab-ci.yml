@@ -66,7 +66,7 @@ e2e:
     # already ships all OS-level browser deps, so no --with-deps is needed.
     PLAYWRIGHT_BROWSERS_PATH: ${CI_PROJECT_DIR}/.pw-browsers
   script:
-    - npm ci || npm install
+    - npm ci
     - npx playwright install chromium
     - npm run test:e2e
   artifacts:

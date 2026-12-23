@@ -19,3 +19,13 @@ for (const field of ['dependencies', 'devDependencies'] as const) {
     });
   }
 }
+
+const lock = JSON.parse(readFileSync(join(__dirname, '..', 'package-lock.json'), 'utf8'));
+
+for (const field of ['dependencies', 'devDependencies'] as const) {
+  for (const [name, spec] of Object.entries<string>(pkg[field] ?? {})) {
+    test(`${field}: ${name} lock file resolves the pinned version`, () => {
+      expect(lock.packages[`node_modules/${name}`]?.version).toBe(spec);
+    });
+  }
+}

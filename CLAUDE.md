@@ -5,7 +5,7 @@ Public marketing site for FocusJam, FocusHive's sovereign AI meeting platform. S
 Owner: FocusHive (team `focushive`). Fleet standards: ~/.claude/CLAUDE.md
 
 ## Commands (from package.json and .gitlab-ci.yml)
-- Install: `npm ci`. The only dev dependency is `@playwright/test`, pinned to 1.61.1. There is no build step.
+- Install: `npm ci`. The only dev dependency is `@playwright/test`, pinned to an exact version in `package.json`. There is no build step.
 - Serve locally: `npm run serve` (python3 http.server on port 4173).
 - E2E: `npm run test:e2e` (chromium and mobile-chrome projects; the Playwright config starts its own server). `npm run test:e2e:ui` opens UI mode.
 
@@ -25,7 +25,7 @@ Owner: FocusHive (team `focushive`). Fleet standards: ~/.claude/CLAUDE.md
 - Everything at the repo root is published: README.md, philosophy.md and partials.html return 200 on focusjam.com. Keep internal detail out of root files.
 - `tests/public-surface.spec.ts` fails on application hostnames or stack names in markup or visible copy. Describe benefits, not internals. Calls to action go to `contact.html`.
 - `tests/deps.spec.ts` fails on floating versions ("latest", "*"). Pin exact versions so Renovate can raise MRs.
-- The CI image is Playwright 1.58.2 and the package pins 1.61.1. The e2e job runs `npx playwright install chromium` with a `PLAYWRIGHT_BROWSERS_PATH` override. Keep both.
+- The CI image is Playwright 1.58.2 and the package pins a newer version. The e2e job runs `npx playwright install chromium` with a `PLAYWRIGHT_BROWSERS_PATH` override. Keep both.
 - Never commit the purchased template zip (see `.gitignore`).
 
 ## Decisions and policy
